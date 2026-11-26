@@ -1,0 +1,156 @@
+name: Gooseverse workspace
+on:
+  pull_request:
+  push:
+    branches: [main, 'stable/**']
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+    inputs:
+      release:
+        description: 'Optional stable release tag, e.g. goose-2026.4-r1 (run on stable/2026.4)'
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: workspace-${{ github.event_name == 'pull_request' && github.ref || 'publish' }}
+  cancel-in-progress: false
+
+jobs:
+  lanes:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.select.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: select
+        env:
+          BRANCH: ${{ github.base_ref || github.ref_name }}
+        run: echo "matrix=$(python3 scripts/docs_lanes.py "$BRANCH" "$GITHUB_SHA")" >> "$GITHUB_OUTPUT"
+      - run: python3 -m unittest discover -s tests -p "test_*.py"
+
+  resolve:
+    needs: lanes
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix: ${{ fromJSON(needs.lanes.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.revision }}
+          persist-credentials: false
+      - name: Resolve public revisions once for tests, docs and release tags
+        env:
+          VERSION: ${{ matrix.version }}
+        run: python3 scripts/workspace.py snapshot --version "$VERSION" --output workspace.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sources-${{ matrix.version }}
+          path: workspace.json
+
+  test:
+    needs: [lanes, resolve]
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.lanes.outputs.matrix) }}
+    uses: ./.github/workflows/test-packages.yml
+    with:
+      version: ${{ matrix.version }}
+      revision: ${{ matrix.revision }}
+
+  docs:
+    needs: [lanes, resolve]
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.lanes.outputs.matrix) }}
+    uses: ./.github/workflows/build-docs.yml
+    with:
+      version: ${{ matrix.version }}
+      revision: ${{ matrix.revision }}
+
+  assemble:
+    needs: docs
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: site-*
+          path: target/artifacts
+      - name: Assemble the version selector and nightly redirects
+        run: |
+          mkdir -p target/lanes
+          for lane in target/artifacts/site-*; do
+            mv "$lane" "target/lanes/${lane##*/site-}"
+          done
+          PYTHONPATH=src python3 scripts/assemble_docs.py
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: target/docs-versions
+
+  tag:
+    needs: [test, assemble]
+    if: >-
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+      (github.ref == 'refs/heads/main' || (startsWith(github.ref, 'refs/heads/stable/') && inputs.release != ''))
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: sources-*
+          path: target/records
+      - name: Tag the tested revisions
+        env:
+          RELEASE: ${{ inputs.release }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 scripts/tag.py --revision "$GITHUB_SHA" --branch "$GITHUB_REF_NAME" --records target/records --release "$RELEASE"
+
+  pages:
+    needs: [test, assemble]
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/stable/'))
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: read
+    outputs:
+      enabled: ${{ steps.status.outputs.enabled }}
+    steps:
+      - id: status
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/pages" > "$RUNNER_TEMP/pages.json"; then
+            jq -r '"enabled=" + (.build_type == "workflow" | tostring)' "$RUNNER_TEMP/pages.json" >> "$GITHUB_OUTPUT"
+          elif jq -e '.status == "404"' "$RUNNER_TEMP/pages.json" > /dev/null; then
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          else
+            exit 1
+          fi
+
+  deploy:
+    needs: pages
+    if: needs.pages.outputs.enabled == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - id: publish
+        uses: actions/deploy-pages@v4

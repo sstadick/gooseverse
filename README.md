@@ -3,10 +3,22 @@
 @sstadick's public [Goose](https://github.com/aardappel/goose) packages,
 examples, and shared development practices.
 
-This is a catalog, not a distribution or a version lockfile. Links and examples
-follow each project's `main` branch; there are no pinned package versions,
-submodules, or coordinated version numbers. Each package owns its releases,
-compatibility policy, tests, and API reference.
+[Browse the library guides and searchable API reference](https://sstadick.github.io/gooseverse/).
+
+Gooseverse builds and tests these independent packages together. Keep using their Git imports below. `main` follows development Goose and the packages’ main branches. Each `stable/YYYY.N` branch uses its upstream compiler release and published package releases. Workspace tags record the exact sources that passed together. Each package owns its public namespace and releases.
+
+[Workspace checks and tags](docs/development.md) · [Build the documentation site](docs/documentation.md)
+
+## Work on the packages together
+
+```sh
+pixi run sync            # Clone or fast-forward the public repositories
+pixi run status          # See branches and local edits across all projects
+pixi run local-examples  # Test how the editable packages work together
+pixi run docs-site       # Build the local documentation site in target/docs
+```
+
+Edit libraries under `packages/` and the Perbase CLI under `bins/`. Use `pixi run test-packages goose-io` for one project's own checks, or `pixi run test` for the workspace. Commit changes in the repository that owns them.
 
 ## Packages
 
@@ -410,9 +422,7 @@ python3 tests/examples.py
 The runner extracts the programs directly from this README and executes their
 assertions using TinyCC, GCC, and Clang in temporary directories. It uses an
 isolated package cache, so each invocation fetches the current branch heads.
-Set `GOOSE=/path/to/goose` to select your compiler. CI builds upstream Goose
-from its default branch and runs the same check; failures are visible instead of silently freezing
-the catalog to an old package release.
+Set `GOOSE=/path/to/goose` to select your compiler. CI builds the upstream compiler selected by the workspace and also checks the exact set of package revisions recorded for the run.
 Use `python3 tests/examples.py --cc clang` to run TinyCC and Clang only.
 
 MIT; see [LICENSE](LICENSE).

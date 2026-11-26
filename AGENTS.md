@@ -1,16 +1,22 @@
 # Gooseverse
 
-Read `.agents/skills/working-with-goose/SKILL.md` before changing Goose examples
-or shared conventions. README.md is the public catalog and the source of the
-programs executed by `python3 tests/examples.py`.
+This is the command center for the public Goose packages. Read
+`.agents/skills/working-with-goose/SKILL.md` before changing examples or shared
+conventions. README.md is the catalog and the source of the complete programs
+executed by `python3 tests/examples.py`.
 
-Keep package links and examples on moving branches. Do not add package version
-pins, release tables that need synchronized bumps, submodules, or lockfiles here.
-Each package owns its releases and reproducible dependency choices.
+Start coordinated work with `pixi run sync` and `pixi run status`. Libraries
+under `packages/` and applications under `bins/` are ignored, independently
+editable Git clones. Keep source changes and package releases in their owning
+repos. Use the root workspace for cross-package checks, docs and conventions.
+See `docs/development.md` for the compiler lanes, snapshot format and release
+procedure, and `docs/documentation.md` for the versioned Pages site.
 
-Only list public projects. Do not copy private automation reports, local machine
-paths, credentials, or unpublished project information into this repository.
+Keep public package links and examples on moving branches. Keep generated
+snapshots, dependency lockfiles, submodules, local paths, credentials, private
+reports and unpublished projects out of this repository.
 
-Run `python3 tests/examples.py` after changing the catalog's Goose examples.
-The test uses temporary working directories because the I/O example writes a
-file. Never replace an actual assertion with a check that a program merely ran.
+Run `python3 tests/examples.py` after changing catalog examples. Use
+`pixi run local-examples` for unpublished coordinated changes. Both checks
+execute real assertions in temporary working directories. Never replace an
+assertion with a check that the program merely ran.

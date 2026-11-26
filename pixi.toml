@@ -1,0 +1,39 @@
+[workspace]
+name = "gooseverse"
+channels = ["conda-forge"]
+platforms = ["linux-64", "linux-aarch64", "osx-arm64"]
+
+[dependencies]
+python = "3.12.*"
+cmake = ">=3.25,<5"
+ninja = "*"
+zsh = "*"
+
+[target.linux.dependencies]
+xorg-libx11 = "*"
+xorg-libxrandr = "*"
+xorg-libxinerama = "*"
+xorg-libxcursor = "*"
+xorg-libxi = "*"
+libgl-devel = "*"
+
+[pypi-dependencies]
+gooseverse-tools = { path = ".", editable = true }
+pysam = "==0.24.1"
+
+[activation.env]
+PATH = "$PIXI_PROJECT_ROOT/target/toolchain/build:$PATH"
+CMAKE_PREFIX_PATH = "$CONDA_PREFIX"
+
+[tasks]
+sync = "python scripts/workspace.py sync"
+status = "python scripts/workspace.py status"
+deps = "python scripts/workspace.py deps"
+snapshot = "python scripts/workspace.py snapshot"
+toolchain = "python scripts/toolchain.py build"
+examples = { cmd = "python tests/examples.py", depends-on = ["toolchain"] }
+test-packages = { cmd = "python scripts/test_packages.py", depends-on = ["toolchain"] }
+local-examples = { cmd = "python tests/examples.py --local", depends-on = ["toolchain"] }
+test = { depends-on = ["local-examples", "test-packages"] }
+docs-site = "python scripts/build_docs.py"
+docs-versions = "python scripts/assemble_docs.py"

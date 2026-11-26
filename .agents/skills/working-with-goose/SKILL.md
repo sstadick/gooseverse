@@ -8,6 +8,10 @@ description: Develops Gooseverse packages using shared naming, imports, tests, a
 Use the package's current source, CI, and API documentation as the contract;
 this skill describes shared Gooseverse practices, not a frozen language version.
 
+## Start in Gooseverse
+
+Run `pixi run sync` and `pixi run status` from Gooseverse. Use `pixi run deps` to locate cross-package pins and compare them with the newest fetched tags. Edit the independent clones under `packages/` and `bins/`. Run `pixi run test-packages PROJECT` for a project suite, `pixi run local-examples` for cross-package changes, and `pixi run docs-site` for the unified site. Package commits, PRs and releases belong in the owning clone. The central CI records one tested set of public commits for each compiler lane. See `docs/development.md` and `docs/documentation.md`.
+
 ## Know the packages
 
 | Repository (under github.com/sstadick) | Entry / namespace | Role |
@@ -18,12 +22,16 @@ this skill describes shared Gooseverse practices, not a frozen language version.
 | goose-opts | `opts.goose` / `opts` | Struct-derived CLI parsing and help |
 | goose-io | `io.goose` / `io` | Files, buffered readers/writers, borrowed lines |
 | goose-bio | `bio.goose` / `bio` | Interval tree, lapper, FASTA/FASTQ reader, radix sort |
+| goose-bgzf | `bgzf.goose` / `bgzf` | Streaming BGZF and virtual offsets |
+| goose-seqair | `seqair.goose` and alignment modules | BAM, SAM, CRAM and pileups |
+| goose-bitvec | `bitvec.goose` / `bitvec` | Packed bits, ranges and sparse enumeration |
+| goose-raylib | `raylib.goose` / `raylib` | Graphics, audio and vector math |
+| goose-perbase | `bins/goose-perbase/main.goose` | Command-line base and depth counting |
 | goose-deflate | `deflate.goose` / `deflate` | Whole-buffer DEFLATE, zlib, gzip, CRC-32, Adler-32 |
 
 Runtime dependencies run `goose-io → goose-bstr → goose-simd`. goose-bio's
-entry is empty: programs import `bio.iitree`, `bio.lapper`, `bio.fastx`, or
-`bio.radix_sort`, which keep their own namespaces, and only `bio.fastx`
-requires goose-io and goose-bstr. All packages use goose-doc for documentation. The
+entry is empty: programs import `bio.iitree`, `bio.lapper`, `bio.fastx`, `bio.faidx`, or
+`bio.radix_sort`, which keep their own namespaces. The FASTX and indexed FASTA modules use goose-io and goose-bstr. Indexed FASTA also uses BGZF. All packages use goose-doc for documentation. The
 current catalog and complete runnable examples are at
 https://github.com/sstadick/gooseverse. Read the relevant package's README,
 API.md, tests, and `.github/workflows/ci.yml` before changing it.

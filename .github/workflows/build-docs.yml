@@ -1,0 +1,36 @@
+name: Build documentation
+on:
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+      revision:
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      CC: clang
+      CXX: clang++
+      GOOSE_CC: clang
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: sources-${{ inputs.version }}
+      - uses: ./.github/actions/setup
+      - run: pixi run docs-site --version "$VERSION" --snapshot workspace.json --output target/docs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-${{ inputs.version }}
+          path: target/docs
+          include-hidden-files: true

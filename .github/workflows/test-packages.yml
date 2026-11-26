@@ -1,0 +1,43 @@
+name: Test packages
+on:
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+      revision:
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    env:
+      CC: clang
+      CXX: clang++
+      GOOSE_CC: clang
+      RUST_LOG: error
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: sources-${{ inputs.version }}
+      - uses: ./.github/actions/setup
+      - name: Install the native test and Rust oracle prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth libclang-dev libbz2-dev liblzma-dev libssl-dev zlib1g-dev libgl1-mesa-dri
+          rustup toolchain install 1.98.1 --profile minimal
+      - run: pixi run python scripts/toolchain.py --version "$VERSION" run python tests/examples.py --snapshot workspace.json
+      - run: xvfb-run -a pixi run python scripts/toolchain.py --version "$VERSION" run python scripts/test_packages.py --graphics --snapshot workspace.json

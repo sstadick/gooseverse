@@ -1,0 +1,11 @@
+/.pixi/
+/.amp/
+/.ci/
+target/
+build/
+__pycache__/
+*.egg-info/
+pixi.lock
+Cargo.lock
+/packages/
+/bins/
