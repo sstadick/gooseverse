@@ -2,7 +2,7 @@
 
 Goose libraries and tools for byte strings, file I/O, compression, genomics, and graphics. Open a guide for a working example or browse the API by namespace.
 
-Use the Git imports in each guide. Every package keeps its own repository and namespace. The version menu selects the compiler lane for the entire catalog.
+Choose **Nightly (main)** for development Goose or **Stable** for the published compiler release. Each package guide includes its Git imports, a complete example, and the API for that lane. Save a Goose program as `main.goose` and run it with `goose run main.goose`. Refresh cached branch imports with `goose fetch --update main.goose`.
 
 ## Libraries and tools
 

@@ -15,7 +15,7 @@ class GooseLexer(RegexLexer):
             (r'"(?:\\.|[^"\\])*"', String.Double),
             (r"'(?:\\.|[^'\\])*'", String.Char),
             (words(("import", "from", "namespace", "struct", "enum", "type", "fn", "thread_fn",
-                    "export", "simd", "recursive", "let", "var", "extern", "const", "pad",
+                    "export", "simd", "inline", "deprecated", "recursive", "let", "var", "extern", "const", "pad",
                     "reusable", "checkfree", "if", "else", "while", "for", "in", "loop",
                     "block", "guard", "match", "defer", "return", "break", "continue",
                     "as", "self"), suffix=r"\b"), Keyword),

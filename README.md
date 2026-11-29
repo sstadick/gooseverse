@@ -22,20 +22,20 @@ Edit libraries under `packages/` and the Perbase CLI under `bins/`. Use `pixi ru
 
 ## Packages
 
-| Project | Purpose | Import / namespace |
-| --- | --- | --- |
-| [goose-doc](https://github.com/sstadick/goose-doc) | API references and executable documentation | `doc` |
-| [goose-simd](https://github.com/sstadick/goose-simd) | Byte vectors, comparison masks, and accelerated searches | `simd_bytes` |
-| [goose-bstr](https://github.com/sstadick/goose-bstr) | Byte-string search, splitting, and text handling | `bstr` |
-| [goose-opts](https://github.com/sstadick/goose-opts) | Struct-derived command-line options and help | `opts` |
-| [goose-io](https://github.com/sstadick/goose-io) | Synchronous files, absolute seeking, buffered streams, and borrowed lines | `io` |
-| [goose-bio](https://github.com/sstadick/goose-bio) | Interval indexes, FASTA/FASTQ streaming, plain/BGZF indexed FASTA, and radix sort | `bio`, then `bio.iitree`, `bio.lapper`, `bio.fastx`, `bio.faidx`, `bio.radix_sort` |
-| [goose-deflate](https://github.com/sstadick/goose-deflate) | Whole-buffer DEFLATE, zlib, gzip, and checksums through libdeflate | `deflate` |
-| [goose-bgzf](https://github.com/sstadick/goose-bgzf) | Streaming BGZF reader/writer and virtual-offset seeking | `bgzf` |
-| [goose-seqair](https://github.com/sstadick/goose-seqair) | Experimental BAM/SAM/CRAM readers/writers, BAI/CSI/CRAI indexed regions, and raw pileups | `seqair`, then `seqair.bam`, `seqair.sam`, `seqair.cram`, `seqair.cram_index`, `seqair.pileup` |
-| [goose-bitvec](https://github.com/sstadick/goose-bitvec) | Packed bit vectors, range operations, popcount, and sparse set-bit iteration | `bitvec` |
-| [goose-perbase](https://github.com/sstadick/goose-perbase) | Parallel base counts, run-length depth, and adjacent-interval merging for indexed BAM/CRAM | CLI: `goose-perbase` |
-| [goose-raylib](https://github.com/sstadick/goose-raylib) | Graphics, input, audio, images, and vector/matrix math through raylib and raymath | `raylib` |
+| Project | Purpose | Import / namespace | Documentation |
+| --- | --- | --- | --- |
+| [goose-doc](https://github.com/sstadick/goose-doc) | API references and executable documentation | `doc` | [Guide](https://sstadick.github.io/gooseverse/goose-doc/) · [API](https://sstadick.github.io/gooseverse/goose-doc/api/) |
+| [goose-simd](https://github.com/sstadick/goose-simd) | Byte vectors, comparison masks, and accelerated searches | `simd_bytes` | [Guide](https://sstadick.github.io/gooseverse/goose-simd/) · [API](https://sstadick.github.io/gooseverse/goose-simd/api/) |
+| [goose-bstr](https://github.com/sstadick/goose-bstr) | Byte-string search, splitting, and text handling | `bstr` | [Guide](https://sstadick.github.io/gooseverse/goose-bstr/) · [API](https://sstadick.github.io/gooseverse/goose-bstr/api/) |
+| [goose-opts](https://github.com/sstadick/goose-opts) | Struct-derived command-line options and help | `opts` | [Guide](https://sstadick.github.io/gooseverse/goose-opts/) · [API](https://sstadick.github.io/gooseverse/goose-opts/api/) |
+| [goose-io](https://github.com/sstadick/goose-io) | Synchronous files, absolute seeking, buffered streams, and borrowed lines | `io` | [Guide](https://sstadick.github.io/gooseverse/goose-io/) · [API](https://sstadick.github.io/gooseverse/goose-io/api/) |
+| [goose-bio](https://github.com/sstadick/goose-bio) | Interval indexes, FASTA/FASTQ streaming, plain/BGZF indexed FASTA, and radix sort | `bio`, then `bio.iitree`, `bio.lapper`, `bio.fastx`, `bio.faidx`, `bio.radix_sort` | [Guide](https://sstadick.github.io/gooseverse/goose-bio/) · [API](https://sstadick.github.io/gooseverse/goose-bio/api/) |
+| [goose-deflate](https://github.com/sstadick/goose-deflate) | Whole-buffer DEFLATE, zlib, gzip, and checksums through libdeflate | `deflate` | [Guide](https://sstadick.github.io/gooseverse/goose-deflate/) · [API](https://sstadick.github.io/gooseverse/goose-deflate/api/) |
+| [goose-bgzf](https://github.com/sstadick/goose-bgzf) | Streaming BGZF reader/writer and virtual-offset seeking | `bgzf` | [Guide](https://sstadick.github.io/gooseverse/goose-bgzf/) · [API](https://sstadick.github.io/gooseverse/goose-bgzf/api/) |
+| [goose-seqair](https://github.com/sstadick/goose-seqair) | Experimental BAM/SAM/CRAM readers/writers, BAI/CSI/CRAI indexed regions, and raw pileups | `seqair`, then `seqair.bam`, `seqair.sam`, `seqair.cram`, `seqair.cram_index`, `seqair.pileup` | [Guide](https://sstadick.github.io/gooseverse/goose-seqair/) · [API](https://sstadick.github.io/gooseverse/goose-seqair/api/) |
+| [goose-bitvec](https://github.com/sstadick/goose-bitvec) | Packed bit vectors, range operations, popcount, and sparse set-bit iteration | `bitvec` | [Guide](https://sstadick.github.io/gooseverse/goose-bitvec/) · [API](https://sstadick.github.io/gooseverse/goose-bitvec/api/) |
+| [goose-perbase](https://github.com/sstadick/goose-perbase) | Parallel base counts, run-length depth, and adjacent-interval merging for indexed BAM/CRAM | CLI: `goose-perbase` | [Guide](https://sstadick.github.io/gooseverse/goose-perbase/) · [API](https://sstadick.github.io/gooseverse/goose-perbase/api/) |
+| [goose-raylib](https://github.com/sstadick/goose-raylib) | Graphics, input, audio, images, and vector/matrix math through raylib and raymath | `raylib` | [Guide](https://sstadick.github.io/gooseverse/goose-raylib/) · [API](https://sstadick.github.io/gooseverse/goose-raylib/api/) |
 
 Runtime dependencies: **goose-io → goose-bstr → goose-simd**. In goose-bio,
 the FASTA/FASTQ and indexed FASTA readers use goose-io and goose-bstr; indexed

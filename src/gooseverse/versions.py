@@ -45,6 +45,17 @@ def generated_output(output):
             raise
 
 
+def write_redirect(redirect, target):
+    redirect.parent.mkdir(parents=True, exist_ok=True)
+    redirect.write_text(
+        '<!doctype html><html lang="en"><meta charset="utf-8">'
+        '<title>Gooseverse documentation</title>'
+        f'<script>location.replace({json.dumps(target)} + location.search + location.hash)</script>'
+        f'<meta http-equiv="refresh" content="0; url={escape(target, quote=True)}">'
+        f'<a href="{escape(target, quote=True)}">Open nightly documentation</a></html>\n'
+    )
+
+
 def assemble_sites(sources, output):
     if "nightly" not in sources:
         raise ValueError("The nightly documentation is required")
@@ -67,11 +78,4 @@ def assemble_sites(sources, output):
             relative = page.relative_to(sources["nightly"])
             target = quote(os.path.relpath(Path("nightly") / relative, relative.parent))
             redirect = site / relative
-            redirect.parent.mkdir(parents=True, exist_ok=True)
-            redirect.write_text(
-                '<!doctype html><html lang="en"><meta charset="utf-8">'
-                '<title>Gooseverse documentation</title>'
-                f'<script>location.replace({json.dumps(target)} + location.search + location.hash)</script>'
-                f'<meta http-equiv="refresh" content="0; url={escape(target, quote=True)}">'
-                f'<a href="{escape(target, quote=True)}">Open nightly documentation</a></html>\n'
-            )
+            write_redirect(redirect, target)

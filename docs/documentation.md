@@ -7,7 +7,7 @@ pixi run docs-site
 python3 -m http.server 8767 --directory target/docs
 ```
 
-Open <http://localhost:8767>. The landing page filters libraries and tools by name or purpose. Each guide has its own sidebar. Search spans the whole compiler lane. API pages group overloads by qualified name and link to the defining source lines at the documented commit. The font and syntax highlighting are bundled locally. Code wraps by default and the wrap toggle preserves the text copied to the clipboard.
+Open <http://localhost:8767>. The landing page filters libraries and tools by name or purpose. Each package opens on its full usage guide, with a complete catalog example. Its sidebar groups the API by namespace and declaration kind. Search spans the whole compiler lane. API pages group overloads by qualified name and link to the defining source lines at the documented commit. The font and syntax highlighting are bundled locally. Code wraps by default and the wrap toggle preserves the text copied to the clipboard.
 
 ## Build one package
 
@@ -16,7 +16,7 @@ pixi run docs-site --package goose-bstr
 python3 -m http.server 8767 --directory target/docs-goose-bstr
 ```
 
-The combined and single-package builds check the committed `API.md` with goose-doc and execute the source examples, including their assertions, before replacing the previous generated site. The root README supplies the catalog entries and runnable guides. Each package supplies its full manual and generated API reference. A local preview uses editable checkouts. Versioned builds resolve public Git revisions and include the tested source list in `workspace.json`. Run `pixi run examples` to exercise those programs with the native compilers and TinyCC.
+The combined and single-package builds check the committed `API.md` with goose-doc and execute the source examples, including their assertions, before replacing the previous generated site. The workspace README supplies the catalog entries and complete programs. Each package README is its guide. The generated API.md supplies the signatures, summaries, source locations and executable examples on the reference pages. Links from the package repositories enter the published guide and API directly. A local preview uses editable checkouts. Versioned builds resolve public Git revisions and include the tested source list in `workspace.json`. Run `pixi run examples` to exercise those programs with the native compilers and TinyCC.
 
 The presentation lives in `src/gooseverse/site.py`, `theme/` and `assets/`. Zensical's classic theme provides search, light and dark modes, and mobile navigation. The Goose Pygments lexer runs at build time. Inter is distributed under the bundled [SIL Open Font License](../src/gooseverse/assets/fonts/OFL.txt).
 

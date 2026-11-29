@@ -27,13 +27,17 @@ def build_site(source, output, title, nav, *, catalog=False, version=None):
             "variant": "classic",
             "font": False,
             "custom_dir": str(Path(__file__).with_name("theme")),
-            "features": ["navigation.indexes", "navigation.prune", "navigation.top", "toc.follow", "search.highlight", "content.code.copy"],
+            "features": ["navigation.indexes", "navigation.top", "toc.follow", "search.highlight", "content.code.copy"],
             "palette": [
                 {"scheme": "default", "media": "(prefers-color-scheme: light)", "toggle": {"icon": "material/weather-night", "name": "Switch to dark mode"}},
                 {"scheme": "slate", "media": "(prefers-color-scheme: dark)", "toggle": {"icon": "material/weather-sunny", "name": "Switch to light mode"}},
             ],
         },
-        "extra": {"library_catalog": catalog},
+        "extra": {
+            "library_catalog": catalog,
+            "large_references": [path.parent.name for path in source.glob("*/api")
+                                 if sum(1 for _ in path.rglob("*.md")) > 200],
+        },
         "nav": nav,
         "markdown_extensions": [
             "attr_list",

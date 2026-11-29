@@ -1,4 +1,3 @@
-{% import "partials/nav-item.html" as links with context %}
 <nav class="md-nav md-nav--primary" aria-label="{{ lang.t('nav') }}" data-md-level="0">
   <label class="md-nav__title" for="__drawer">{{ config.site_name }}</label>
   {% if config.extra.library_catalog and page.url != nav.homepage.url %}
@@ -7,6 +6,11 @@
   <ul class="md-nav__list" data-md-scrollfix>
     {% for entry in nav.items %}
       {% if not config.extra.library_catalog or entry.active %}
+        {# Expand ordinary package trees in place. Keep the generated bindings lightweight. #}
+        {% if entry.title in config.extra.large_references %}
+          {% set features = features + ["navigation.prune"] %}
+        {% endif %}
+        {% import "partials/nav-item.html" as links with context %}
         {{ links.render(entry, "__nav_" ~ loop.index, 1) }}
       {% endif %}
     {% endfor %}
