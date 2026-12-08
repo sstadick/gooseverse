@@ -53,9 +53,13 @@ class VersionedSite(unittest.TestCase):
         sha = "a" * 40
         stable = [("stable/2026.3", "b" * 40), ("stable/2026.4", "c" * 40)]
         matrix = lanes("stable/2026.4", sha, stable, "d" * 40)
+        self.assertEqual({job["version"]: job["revision"] for job in matrix["include"]}, {
+            "nightly": "d" * 40, "stable-2026.3": "b" * 40,
+            "stable-2026.4": sha, "stable-2026.6": "d" * 40,
+        })
+        matrix = lanes("main", sha, [], "d" * 40)
         self.assertEqual({job["version"]: job["revision"] for job in matrix["include"]},
-                         {"nightly": "d" * 40, "stable-2026.3": "b" * 40, "stable-2026.4": sha})
-        self.assertEqual(lanes("main", sha, [], "d" * 40)["include"][0]["revision"], sha)
+                         {"nightly": sha, "stable-2026.4": sha, "stable-2026.6": sha})
 
     def test_assembly_keeps_page_urls_and_preserves_previous_output_on_failure(self):
         with tempfile.TemporaryDirectory() as temp:

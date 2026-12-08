@@ -23,7 +23,7 @@ Pixi supplies Python, CMake, Ninja, documentation tools and the Linux graphics d
 3. Run `pixi run docs-site --package goose-bstr` to check the reference, execute documentation examples and preview the guide. Run `pixi run test` and `pixi run docs-site` for the full workspace. `pixi run examples` tests the published moving branches in a fresh cache.
 4. Release upstream dependencies through their own repositories in dependency order. Update downstream declarations when the new releases are available. Change the public README examples and shared conventions here when their contract changes. The [working-with-goose skill](../.agents/skills/working-with-goose/SKILL.md) describes package-specific practices.
 
-Consumers continue to use Git imports such as `import bstr from "github.com/sstadick/goose-bstr@main";`. Goose currently looks for an entry file at the root of a Git package. Local directories can also be package roots. See the [upstream package design](https://github.com/aardappel/goose/blob/1838de45b8823cac6c3e02a431f0134012212d39/docs/design/packages.md#11-deferred-and-open).
+Consumers continue to use Git imports such as `import bstr from "github.com/sstadick/goose-bstr@main";`. Goose currently looks for an entry file at the root of a Git package. Local directories can also be package roots. See the [upstream package design](https://github.com/aardappel/goose/blob/052dc6ff8d749decc0346ee1bb73dc2772385115/docs/design/packages.md#11-deferred-and-open).
 
 ## Add a project
 
@@ -33,7 +33,7 @@ Add the public repository to the README package table and give it a `### goose-n
 
 `main` follows the upstream development compiler selected by [goose-revision](../goose-revision). To advance it locally, run `python3 scripts/toolchain.py update` and the workspace checks. The **Update nightly compiler** manual workflow advances this file on main and dispatches the full pipeline. Daily scheduled checks also pick up changes to package main branches between Gooseverse commits.
 
-A stable lane uses the upstream Goose tag `vYYYY.N` and the newest published `vMAJOR.MINOR.PATCH` tag of each package. The initial stable lane is Goose 2026.4. It uses the current catalog until a `stable/2026.4` branch is available. To maintain a series independently, branch from a tested Gooseverse revision as `stable/YYYY.N` and backport catalog changes there. The workspace workflow discovers published stable branches automatically.
+A stable lane uses the upstream Goose tag `vYYYY.N` and the newest published `vMAJOR.MINOR.PATCH` tag of each package. Goose 2026.6 and 2026.4 each use the current catalog until their own maintenance branch is available. To maintain a series independently, branch from a tested Gooseverse revision as `stable/YYYY.N` and backport catalog changes there. The workspace workflow discovers published stable branches automatically.
 
 CI resolves each lane once and shares its `workspace.json` between the workspace checks, documentation build and tagger. This records the Gooseverse commit, compiler commit, package refs and exact package commits. Frozen sources are separate from editable clones. From the matching Gooseverse checkout, these commands test and document an exact snapshot.
 
@@ -44,7 +44,7 @@ pixi run python scripts/toolchain.py --version nightly run python scripts/test_p
 pixi run docs-site --version nightly --snapshot target/workspace.json
 ```
 
-Replace `nightly` with `stable-2026.4` to test the released packages with that compiler. The catalog programs and the public import declarations remain the same. The snapshot runner substitutes the recorded public Git revisions in its temporary programs.
+Replace `nightly` with `stable-2026.6` or `stable-2026.4` to test the released packages with that compiler. The catalog programs and the public import declarations remain the same. The snapshot runner substitutes the recorded public Git revisions in its temporary programs.
 
 ## Workspace tags
 
@@ -59,4 +59,4 @@ mkdir -p target
 git for-each-ref --format='%(contents)' "refs/tags/$tag" > target/workspace.json
 ```
 
-Use the snapshot commands above with the lane named in the annotation. For a stable GitHub Release, dispatch **Gooseverse workspace** on the maintained stable branch with a release name such as `goose-2026.4-r1`. The successful workflow attaches the tested snapshot to the release. Manage individual library releases in their own repositories.
+Use the snapshot commands above with the lane named in the annotation. For a stable GitHub Release, dispatch **Gooseverse workspace** on the maintained stable branch with a release name such as `goose-2026.6-r1`. The successful workflow attaches the tested snapshot to the release. Manage individual library releases in their own repositories.

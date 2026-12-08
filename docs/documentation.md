@@ -28,9 +28,10 @@ pixi run docs-versions
 python3 -m http.server 8767 --directory target/docs-versions
 ```
 
-Build the initial stable lane alongside nightly to exercise the version selector.
+Build both supported stable versions alongside nightly to exercise the version selector.
 
 ```sh
+pixi run docs-site --version stable-2026.6 --output target/lanes/stable-2026.6
 pixi run docs-site --version stable-2026.4 --output target/lanes/stable-2026.4
 pixi run docs-versions
 ```
@@ -41,4 +42,4 @@ Each lane builds and runs with its checkout's compiler. The version selector rea
 
 ## Publish on GitHub Pages
 
-Select **Settings → Pages → Build and deployment → Source → GitHub Actions**. The Gooseverse workspace workflow assembles nightly, Goose 2026.4 and all published `stable/YYYY.N` branches into a single Pages artifact. Pull requests build previews. Successful pushes, scheduled checks and manual runs on those branches deploy when Pages is enabled. The project URL is <https://sstadick.github.io/gooseverse/>.
+Select **Settings → Pages → Build and deployment → Source → GitHub Actions**. The Gooseverse workspace workflow assembles nightly, Goose 2026.6, Goose 2026.4 and all published `stable/YYYY.N` branches into a single Pages artifact. Pull requests build previews. Successful pushes, scheduled checks and manual runs on those branches deploy when Pages is enabled. The project URL is <https://sstadick.github.io/gooseverse/>.

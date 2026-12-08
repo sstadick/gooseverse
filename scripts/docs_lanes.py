@@ -14,9 +14,9 @@ def lanes(branch, revision, stable_branches, nightly):
         stable[branch] = revision
     else:
         nightly = revision
-    # The current catalog can document the initial release before its maintenance
-    # branch is cut. A published stable branch always supplies its own catalog.
-    stable.setdefault("stable/2026.4", nightly)
+    # Use the main catalog until a series has its own maintenance branch.
+    for series in ("2026.4", "2026.6"):
+        stable.setdefault("stable/" + series, nightly)
     result = [{"version": "nightly", "branch": "main", "revision": nightly}]
     for name, sha in sorted(stable.items()):
         if not re.fullmatch(r"stable/\d{4}\.\d+", name):
